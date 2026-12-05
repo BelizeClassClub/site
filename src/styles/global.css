@@ -49,10 +49,11 @@
   --family-body: "Manrope Variable", system-ui, sans-serif;
   --ease: cubic-bezier(.2, .75, .2, 1);
 
-  /* Logo masks: stopgap PNGs cut from the builder's white logo, until the SVG exists */
-  --img-mark: url("/brand/mark.png");
-  --img-wordmark: url("/brand/wordmark.png");
-  --img-logo: url("/brand/logo-white.png");
+  /* Vector logo pieces used as masks. The fan keeps the official translucent petals; the rest use solid ones. */
+  --img-mark: url("/brand/mark-solid.svg");
+  --img-mark-fan: url("/brand/mark.svg");
+  --img-wordmark: url("/brand/wordmark.svg");
+  --img-logo: url("/brand/logo-white.svg");
   --ar-mark: 83 / 61;
   --ar-wordmark: 177 / 45;
   --ar-logo: 177 / 107;
@@ -147,9 +148,9 @@
   .lockup::before { content: ""; position: absolute; z-index: -1; left: 53.7%; top: 57%; width: 70%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
     background: radial-gradient(closest-side, color-mix(in oklab, var(--glow) 55%, transparent), transparent); animation: bloom 2.2s var(--ease) 1s both, breathe 6s ease-in-out 3.2s infinite alternate; }
   .lockup .fan { width: 46.9%; margin-left: 39.55%; aspect-ratio: var(--ar-mark); background: currentColor;
-    -webkit-mask: var(--img-mark) center / contain no-repeat, conic-gradient(from -90deg at 30% 100%, #000 calc(var(--sweep) - 28deg), transparent var(--sweep));
+    -webkit-mask: var(--img-mark-fan) center / contain no-repeat, conic-gradient(from -90deg at 30% 100%, #000 calc(var(--sweep) - 28deg), transparent var(--sweep));
     -webkit-mask-composite: source-in;
-    mask: var(--img-mark) center / contain no-repeat, conic-gradient(from -90deg at 30% 100%, #000 calc(var(--sweep) - 28deg), transparent var(--sweep));
+    mask: var(--img-mark-fan) center / contain no-repeat, conic-gradient(from -90deg at 30% 100%, #000 calc(var(--sweep) - 28deg), transparent var(--sweep));
     mask-composite: intersect;
     --sweep: 360deg;
     animation: fan 2.4s cubic-bezier(.55, .05, .25, 1) .4s both; }

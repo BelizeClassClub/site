@@ -21,7 +21,7 @@ npm run build    # static output in dist/
 - `src/styles/global.css`: design tokens (complete colors mapped with `@theme inline`) and component styles in `@layer components`.
 - `src/components/`: one component per page section.
 - `src/scripts/site.ts`: scroll reveals, counters, header state, carousel drag. Everything has a final state under `prefers-reduced-motion` and without JS.
-- `public/brand/`: logo pieces used as CSS masks, cut from the white logo PNG until a vector logo exists.
+- `public/brand/`: vector logo (SVG). Petals traced from the builder's white logo; wordmark rebuilt from the OFL fonts Forum ("BELIZE") and Jost ExtraLight ("CLASS CLUB"), fitted letter by letter to the original. `logo-white` / `logo-color` are the full lockup, `mark*` the petals, `wordmark` the text; the CSS uses them as masks.
 
 ## Deploy
 
