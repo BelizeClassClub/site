@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Belize Class Club</title>
+    <meta name="description" content="Condomínio Belize Class Club, João Pessoa - PB." />
+    <meta name="theme-color" content="#21696F" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+      /* Placeholder page; colors come from the logo gradient (navy -> petrol -> green). */
+      :root {
+        --navy: #2a3f59;
+        --petrol: #21696f;
+        --green: #4e9a62;
+        --cream: #f8e3d3;
+        --white: #ffffff;
+      }
+      * { box-sizing: border-box; margin: 0; }
+      body {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.5rem;
+        padding: 3rem 1.5rem;
+        background: linear-gradient(160deg, var(--navy) 0%, var(--petrol) 55%, var(--green) 100%);
+        color: var(--white);
+        font-family: 'Lato', system-ui, sans-serif;
+        text-align: center;
+      }
+      .wordmark { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+      .wordmark h1 {
+        font-family: 'Marcellus', 'Times New Roman', serif;
+        font-weight: 400;
+        font-size: clamp(2.6rem, 11vw, 4.5rem);
+        letter-spacing: 0.35em;
+        margin-right: -0.35em;
+      }
+      .wordmark span {
+        font-size: clamp(0.8rem, 3.2vw, 1rem);
+        letter-spacing: 0.5em;
+        margin-right: -0.5em;
+        text-transform: uppercase;
+        opacity: 0.9;
+      }
+      p { max-width: 28rem; line-height: 1.6; opacity: 0.9; }
+      .button {
+        display: inline-block;
+        padding: 0.9rem 2rem;
+        border-radius: 999px;
+        background: var(--cream);
+        color: var(--navy);
+        font-weight: 700;
+        text-decoration: none;
+        letter-spacing: 0.03em;
+      }
+      .button:hover, .button:focus-visible { background: var(--white); }
+      .button:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+      footer { font-size: 0.9rem; opacity: 0.85; }
+      footer a { color: inherit; }
+    </style>
+  </head>
+  <body>
+    <header class="wordmark">
+      <h1>BELIZE</h1>
+      <span>Class Club</span>
+    </header>
+    <p>Nosso site está em construção. Moradores podem acessar o portal do condomínio pelo botão abaixo.</p>
+    <a class="button" href="https://belizeclassclub.github.io/portal/">Área do morador</a>
+    <footer>
+      Contato: <a href="mailto:condominiobelizejp@gmail.com">condominiobelizejp@gmail.com</a>
+    </footer>
+  </body>
+</html>
