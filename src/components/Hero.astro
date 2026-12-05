@@ -1,0 +1,20 @@
+---
+import { ArrowDown } from '@lucide/astro';
+import { site } from '../data/site';
+---
+
+<section class="hero on-deep" data-hero>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="ghost mark" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div>
+    <h1 class="sr-only">{site.name}</h1>
+    <div class="lockup" aria-hidden="true"><div class="fan"></div><div class="word"></div></div>
+    <p class="line"><span>Condomínio residencial</span> <span>{site.neighborhood} · {site.city}</span></p>
+    <div class="actions">
+      <a class="btn btn-light" href="#sobre">Conhecer o Belize <ArrowDown class="nudge-y" /></a>
+      <a class="btn btn-ghost" href="#contato">Fale conosco</a>
+    </div>
+  </div>
+  <a class="cue" href="#sobre"><span></span>Role</a>
+</section>

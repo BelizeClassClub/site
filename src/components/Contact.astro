@@ -1,0 +1,13 @@
+---
+import { site } from '../data/site';
+const [user, domain] = site.email.split('@');
+---
+
+<section id="contato" class="contact">
+  <div class="wrap reveal">
+    <p class="kicker">Fale com a administração</p>
+    <h2 class="sr-only">Contato</h2>
+    <div><a class="mail" href={`mailto:${site.email}`}>{user}<wbr />@{domain}</a></div>
+    <button class="copy" type="button" data-copy={site.email}>Copiar e-mail</button>
+  </div>
+</section>

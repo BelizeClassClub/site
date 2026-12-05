@@ -1,0 +1,19 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer on-deep">
+  <div class="giant" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="logo" role="img" aria-label={site.name}></div>
+    <nav aria-label="Rodapé">
+      <a href="#sobre">Sobre</a>
+      <a href="#lazer">Lazer</a>
+      <a href="#regras">Regras</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <p>{site.neighborhood} · {site.city}</p>
+    <p>© {year} Condomínio {site.name}</p>
+  </div>
+</footer>

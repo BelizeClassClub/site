@@ -1,0 +1,33 @@
+---
+import { ArrowLeft, ArrowRight } from '@lucide/astro';
+import { amenities } from '../data/site';
+---
+
+<section id="lazer" class="lazer">
+  <div class="wrap head">
+    <div class="reveal">
+      <p class="kicker">Áreas comuns</p>
+      <h2>Lazer para<br /><em>todas as idades</em></h2>
+    </div>
+    <div class="arrows">
+      <button type="button" data-scroll="-1" data-target="cards" aria-label="Anterior"><ArrowLeft /></button>
+      <button type="button" data-scroll="1" data-target="cards" aria-label="Próximo"><ArrowRight /></button>
+    </div>
+  </div>
+  <ul class="cards reveal" id="cards" data-drag data-bar="cards-bar">
+    {amenities.map(({ name, line, icon: Icon }, i) => (
+      <li class="card" style={`--i:${i}`}>
+        <span class="ico draw"><Icon /></span>
+        <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <div>
+          <h3>{name}</h3>
+          <p>{line}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <div class="wrap">
+    <div class="track-bar" id="cards-bar" aria-hidden="true"><i></i></div>
+    <p class="swipe-hint" aria-hidden="true">Arraste para ver mais <ArrowRight /></p>
+  </div>
+</section>
