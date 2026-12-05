@@ -13,7 +13,7 @@ const year = new Date().getFullYear();
       <a href="#regras">Regras</a>
       <a href="#contato">Contato</a>
     </nav>
-    <p>{site.neighborhood} · {site.city}</p>
+    <address><span>{site.street} · {site.neighborhood}</span><span>{site.city} · CEP {site.cep}</span></address>
     <p>© {year} Condomínio {site.name}</p>
   </div>
 </footer>

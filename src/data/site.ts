@@ -19,9 +19,18 @@ export const site = {
   url: 'https://www.belizeclassclub.com.br',
   title: 'Belize Class Club · Condomínio no Bairro dos Estados, João Pessoa',
   description: 'Condomínio residencial no Bairro dos Estados, em João Pessoa - PB. Lazer, regras de convivência e contato com a administração.',
+  street: 'Av. Espírito Santo, 940',
   neighborhood: 'Bairro dos Estados',
   city: 'João Pessoa - PB',
+  cep: '58030-110',
   email: 'condominiobelizejp@gmail.com',
+};
+
+// Directions open in the visitor's own maps app; no map embed, so no third-party scripts on the page.
+const fullAddress = `${site.street}, ${site.neighborhood}, ${site.city}, ${site.cep}`;
+export const directions = {
+  google: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`,
+  waze: `https://waze.com/ul?q=${encodeURIComponent(fullAddress)}&navigate=yes`,
 };
 
 export const stats = [

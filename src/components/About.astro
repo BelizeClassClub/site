@@ -1,5 +1,6 @@
 ---
-import { site, stats } from '../data/site';
+import { MapPinned, Navigation } from '@lucide/astro';
+import { directions, site, stats } from '../data/site';
 ---
 
 <section id="sobre" class="about">
@@ -18,18 +19,27 @@ import { site, stats } from '../data/site';
         ))}
       </dl>
     </div>
-    <figure class="map reveal" style="--i:1">
-      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <path class="sea" d="M330 0 C310 70 345 140 320 210 C305 255 318 280 312 300 L400 300 L400 0 Z" />
-        <path class="road" pathLength="1" style="--d:0" stroke-width="11" d="M-10 180 C80 165 140 200 210 180 S330 145 420 165" />
-        <path class="road" pathLength="1" style="--d:1" stroke-width="8" d="M150 -10 C170 70 160 150 190 310" />
-        <path class="road" pathLength="1" style="--d:2" stroke-width="6" d="M40 -10 C60 90 30 190 70 310" />
-        <path class="road" pathLength="1" style="--d:3" stroke-width="6" d="M-10 80 C90 92 200 60 300 92" />
-        <path class="road" pathLength="1" style="--d:4" stroke-width="5" d="M250 -10 C240 80 270 180 240 310" />
-        <path class="road" pathLength="1" style="--d:5" stroke-width="5" d="M-10 255 C100 245 220 270 330 245" />
-      </svg>
-      <span class="pin" aria-hidden="true"><i></i></span>
-      <figcaption>{site.neighborhood}<span>{site.city} · mapa em breve</span></figcaption>
-    </figure>
+    <div class="where">
+      <figure class="map reveal" style="--i:1">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path class="sea" d="M330 0 C310 70 345 140 320 210 C305 255 318 280 312 300 L400 300 L400 0 Z" />
+          <path class="road" pathLength="1" style="--d:0" stroke-width="11" d="M-10 180 C80 165 140 200 210 180 S330 145 420 165" />
+          <path class="road" pathLength="1" style="--d:1" stroke-width="8" d="M150 -10 C170 70 160 150 190 310" />
+          <path class="road" pathLength="1" style="--d:2" stroke-width="6" d="M40 -10 C60 90 30 190 70 310" />
+          <path class="road" pathLength="1" style="--d:3" stroke-width="6" d="M-10 80 C90 92 200 60 300 92" />
+          <path class="road" pathLength="1" style="--d:4" stroke-width="5" d="M250 -10 C240 80 270 180 240 310" />
+          <path class="road" pathLength="1" style="--d:5" stroke-width="5" d="M-10 255 C100 245 220 270 330 245" />
+        </svg>
+        <span class="pin" aria-hidden="true"><i></i></span>
+        <a class="map-open" href={directions.google} target="_blank" rel="noopener" aria-label="Abrir o endereço no Google Maps"></a>
+        <figcaption>
+          <address>{site.street}<span>{site.neighborhood} · {site.city}</span><span>CEP {site.cep}</span></address>
+        </figcaption>
+      </figure>
+      <div class="directions reveal" style="--i:2">
+        <a class="btn btn-primary" href={directions.google} target="_blank" rel="noopener"><MapPinned />Google Maps</a>
+        <a class="btn btn-outline" href={directions.waze} target="_blank" rel="noopener"><Navigation />Waze</a>
+      </div>
+    </div>
   </div>
 </section>
